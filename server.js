@@ -12,4 +12,12 @@ app.get('/', (req, res) => {
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
+app.get("/about", (req, res) => {
+  res.json({
+    name: "Lab 10 — PaaS Deployment",
+    student: process.env.STUDENT_NAME || "Limbo",
+    platform: "Render",
+  });
+});
+
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
